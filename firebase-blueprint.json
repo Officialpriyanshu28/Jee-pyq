@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores student profile, rank, XP, and settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "plan": { "type": "string", "enum": ["free", "basic", "pro", "elite"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "examTarget": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "weakTopics": { "type": "array", "items": { "type": "string" } },
+        "strongTopics": { "type": "array", "items": { "type": "string" } },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "overallAccuracy": { "type": "number" },
+            "totalTestsTaken": { "type": "number" },
+            "averageSpeed": { "type": "number" }
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "A single MCQs, Numerical, or Match question.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string", "enum": ["physics", "chemistry", "maths"] },
+        "examType": { "type": "string", "enum": ["jee_main", "jee_advanced"] },
+        "year": { "type": "number" },
+        "shift": { "type": "string" },
+        "chapter": { "type": "string" },
+        "topic": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "questionType": { "type": "string", "enum": ["single_correct", "multi_correct", "integer", "match", "assertion_reason"] },
+        "questionText": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctAnswer": { "type": "string" },
+        "solution": { "type": "string" },
+        "concept": { "type": "string" },
+        "shortTrick": { "type": "string" },
+        "averageTime": { "type": "number" },
+        "marks": { "type": "number" },
+        "negativeMarks": { "type": "number" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "isPYQ": { "type": "boolean" },
+        "sourceInfo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Attempt": {
+      "title": "Attempt",
+      "description": "Record of a test or practice attempt.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string" },
+        "uid": { "type": "string" },
+        "testId": { "type": "string" },
+        "score": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "timeTaken": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "unattemptedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Response": {
+      "title": "Response",
+      "description": "User response to a specific question in an attempt.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "selectedAnswer": { "type": "string" },
+        "isCorrect": { "type": "boolean" },
+        "timeTaken": { "type": "number" },
+        "markedForReview": { "type": "boolean" }
+      }
+    },
+    "SavedQuestion": {
+      "title": "Saved Question",
+      "description": "Questions bookmarked by a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "questionId": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "RevisionQueue": {
+      "title": "Revision Queue",
+      "description": "Spaced repetition entries.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "questionId": { "type": "string" },
+        "nextReviewDate": { "type": "string", "format": "date-time" },
+        "repetitionLevel": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "Users collection" },
+    "questions": { "schema": "Question", "description": "Global question bank" },
+    "attempts": { "schema": "Attempt", "description": "User test attempts" },
+    "responses": { "schema": "Response", "description": "Individual question responses" },
+    "savedQuestions": { "schema": "SavedQuestion", "description": "Bookmarks" },
+    "revisionQueue": { "schema": "RevisionQueue", "description": "Spaced repetition" }
+  }
+}
